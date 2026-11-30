@@ -769,7 +769,8 @@ p { margin: 0; }
 .fitment-fields .vsel-grid { grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 8px; }
 .fitment-fields .field label { color: #daddE3; font-size: 10px; margin-bottom: 3px; }
 .fitment-fields .stepn { display: none; }
-.fitment-fields .select { min-height: 38px; height: 38px; }
+.fitment-fields .select { min-height: 38px; height: 38px; color: #20242B; background-color: #fff; }
+.fitment-fields .select option { color: #20242B; background: #fff; }
 .fitment-fields .vs-btns { margin: 0; }
 .fitment-fields .vs-btns .btn { min-height: 38px; height: 38px; padding-inline: 13px; white-space: nowrap; }
 .fitment-fields .vs-btns .btn:not(.btn-primary), .fitment-fields .vsel-foot { display: none; }
