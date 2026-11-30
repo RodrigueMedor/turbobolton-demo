@@ -80,12 +80,6 @@ function storeShell(main) {
     <div class="hdr-top"><div class="wrap hdr-main">
       <button class="hact burger" data-act="menu" aria-label="Open menu">${ic('menu')}</button>
       ${logo()}
-      <nav class="pillar-nav" aria-label="Primary catalog">
-        <div class="hn-dd"><button data-act="shopPillar" data-k="offroad" aria-haspopup="true">4x4 Off-Road ${ic('chevD')}</button>${megaPillar('offroad')}</div>
-        <div class="hn-dd"><button data-act="shopPillar" data-k="diesel" aria-haspopup="true">Diesel ${ic('chevD')}</button>${megaPillar('diesel')}</div>
-        <span class="phase-slot" aria-hidden="true"></span>
-        <div class="hn-dd"><button data-go="brands" aria-haspopup="true">Shop by Brand ${ic('chevD')}</button>${megaBrands()}</div>
-      </nav>
       <form class="hsearch" data-form="search" role="search"><input id="hq" type="search" placeholder="Search by part, brand or SKU" value="${esc(S.q)}" aria-label="Search parts"><button aria-label="Search">${ic('search')}</button></form>
       <div class="hacts">
         <button class="hact garage" data-act="openVehicle">${ic('car')}<span class="t"><small>${v ? 'My Garage' : 'Select Vehicle'}</small><b>${v ? esc(vname(v)) : 'Add your vehicle'}</b></span></button>
@@ -95,7 +89,10 @@ function storeShell(main) {
         <button class="hact" data-go="cart" aria-label="Cart, ${n} items">${ic('cart')}${n ? `<span class="cnt">${n}</span>` : ''}<span class="t"><small>Cart</small><b class="num">${money(t.sub)}</b></span></button>
       </div>
     </div></div>
-    <nav class="hnav" aria-label="Secondary catalog"><div class="wrap hnav-in">
+    <nav class="hnav" aria-label="Main catalog"><div class="wrap hnav-in">
+      <div class="hn-dd"><button data-act="shopPillar" data-k="offroad" aria-haspopup="true">4x4 Off-Road ${ic('chevD')}</button>${megaPillar('offroad')}</div>
+      <div class="hn-dd"><button data-act="shopPillar" data-k="diesel" aria-haspopup="true">Diesel ${ic('chevD')}</button>${megaPillar('diesel')}</div>
+      <div class="hn-dd"><button data-go="brands" aria-haspopup="true">Shop by Brand ${ic('chevD')}</button>${megaBrands()}</div>
       <div class="hn-dd"><button data-act="shopPillar" data-k="wheels" aria-haspopup="true">Wheels & Tires ${ic('chevD')}</button>${megaPillar('wheels')}</div>
       <div class="hn-dd"><button data-act="shopPillar" data-k="recovery" aria-haspopup="true">Recovery & Lighting ${ic('chevD')}</button>${megaPillar('recovery')}</div>
       <button data-go="deals">Deals</button>

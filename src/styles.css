@@ -747,11 +747,6 @@ p { margin: 0; }
    Launch pillars — 4x4 Off-Road + Diesel
    ========================================================== */
 .hdr-top { position: relative; }
-.pillar-nav { display: flex; align-self: stretch; align-items: stretch; gap: 2px; flex: none; }
-.pillar-nav .hn-dd { display: flex; align-items: stretch; }
-.pillar-nav .hn-dd > button { padding: 0 12px; white-space: nowrap; font-size: 14px; }
-.pillar-nav .phase-slot { width: 24px; flex: none; border-left: 1px solid rgba(255,255,255,.12); opacity: .45; }
-.pillar-nav .mega { top: 100%; }
 .pillar-mega { padding-block: 22px; border-top-color: #FF5A00; }
 .pillar-mega-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
 .pillar-mega-head h2 { font-size: 30px; text-transform: uppercase; }
@@ -793,7 +788,6 @@ p { margin: 0; }
 .ftr-cols { grid-template-columns: 1.35fr repeat(5, 1fr); }
 
 @container app (max-width: 1180px) {
-  .pillar-nav { display: none; }
   .fitment-subheader > .wrap { grid-template-columns: 1fr; gap: 8px; }
   .fitment-label small { display: none; }
 }
