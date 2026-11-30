@@ -225,6 +225,24 @@ const SHIP_METHODS = [
 ];
 const CARRIERS = ['UPS', 'FedEx', 'USPS', 'DHL'];
 
+/* Fulfillment classification used by Spark Shipping / Keystone exports.
+   Shared SKUs may carry both route tags and appear in both catalogs. */
+const CATALOG_ROUTING_RULES = {
+  version: 1,
+  allowMultiple: true,
+  routes: {
+    diesel: { categoryTags: ['diesel-performance'], engineTerms: ['cummins', 'powerstroke', 'duramax', 'ecodiesel'] },
+    offroad: { categoryTags: ['suspension', 'lift-kits', 'bumpers', 'winches', 'recovery', 'lighting', 'armor', 'drivetrain'], engineTerms: [] },
+  },
+};
+function catalogRoutesFor(product) {
+  const tags = new Set((product.catalogTags || []).map(t => String(t).toLowerCase()));
+  const engines = (product.engineFitments || []).join(' ').toLowerCase();
+  return Object.entries(CATALOG_ROUTING_RULES.routes).filter(([, rule]) =>
+    rule.categoryTags.some(tag => tags.has(tag)) || rule.engineTerms.some(term => engines.includes(term))
+  ).map(([route]) => route);
+}
+
 /* ---------- Admin sample orders ---------- */
 const ADMIN_ORDERS = [
   { num: 'TB-100481', date: 'Oct 1, 2026 · 9:42 AM', customer: 'Marisol Vega', email: 'm.vega@example.com', items: 2, total: 718.00, status: 'Processing', vehicle: '2020 Toyota GR Supra' },

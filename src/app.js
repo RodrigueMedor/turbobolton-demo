@@ -18,7 +18,7 @@ function defaults() {
     vehicle: null,
     garage: [{ id: 'g-supra', year: 2020, make: 'Toyota', model: 'GR Supra', engine: '3.0L B58 Turbo I6 (382 hp)' }],
     cart: [], saved: [], wishlist: ['eventuri-intake', 'hre-ff04'], recent: ['kw-v3', 'akrapovic-slipon', 'michelin-ps4s'],
-    coupon: null, q: '', sort: 'recommended',
+    coupon: null, q: '', pillar: '', pillarSubcategory: '', sort: 'recommended',
     f: { cats: [], brands: [], types: [], price: '', inStock: false, fitOnly: true, rating: 0, sale: false },
     co: { step: 1, ...CUSTOMER, ship: 'standard', cardName: 'Daniel Okafor', cardNum: '4242 4242 4242 4242', exp: '12 / 28', cvc: '123', billSame: true, updates: true },
     order: null, seq: 100482, edits: {}, added: [],
@@ -192,6 +192,10 @@ const PRICE_BANDS = [['0-100', 'Under $100', 0, 100], ['100-500', '$100 – $500
 const SORTS = [['recommended', 'Recommended'], ['price-asc', 'Price: Low to High'], ['price-desc', 'Price: High to Low'], ['best', 'Best Selling'], ['new', 'Newest']];
 function queryList() {
   let list = shopProducts();
+  if (S.pillar === 'offroad') list = list.filter(p => ['Suspension', 'Exterior', 'Wheels & Tires'].includes(p.cat));
+  if (S.pillar === 'diesel') list = list.filter(p => ['Engine', 'Exhaust', 'Electronics', 'Performance'].includes(p.cat));
+  if (S.pillar === 'wheels') list = list.filter(p => p.cat === 'Wheels & Tires');
+  if (S.pillar === 'recovery') list = list.filter(p => ['Exterior', 'Electronics'].includes(p.cat));
   if (S.q) {
     const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
     list = list.filter(p => { const hay = `${p.name} ${p.brand} ${p.cat} ${p.type} ${p.sku} ${fitText(p)}`.toLowerCase(); return words.every(w => hay.includes(w.replace(/s$/, ''))); });

@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds dist/turbobolton.html (artifact body) and dist/index.html (standalone page you can open locally)
 cd "$(dirname "$0")"
+mkdir -p dist
 python3 - <<'PY'
 src = open('src/shell.html').read()
 css = open('src/styles.css').read()

@@ -1,7 +1,7 @@
 /* ==========================================================
    Interactions
    ========================================================== */
-function resetFilters(extra = {}) { S.f = { cats: [], brands: [], types: [], price: '', inStock: false, fitOnly: true, rating: 0, sale: false, ...extra }; S.q = ''; S.sort = 'recommended'; ui.filtersOpen = false; }
+function resetFilters(extra = {}) { S.f = { cats: [], brands: [], types: [], price: '', inStock: false, fitOnly: true, rating: 0, sale: false, ...extra }; S.q = ''; S.pillar = ''; S.pillarSubcategory = ''; S.sort = 'recommended'; ui.filtersOpen = false; }
 function addToCart(id, qty = 1) {
   const l = S.cart.find(x => x.id === id);
   if (l) l.qty += qty; else S.cart.push({ id, qty });
@@ -68,6 +68,9 @@ const ACT = {
   shopNew() { resetFilters(); S.sort = 'new'; go('results'); },
   shopCat(el) { resetFilters({ cats: [el.dataset.k] }); go('results'); },
   shopBrand(el) { resetFilters({ brands: [el.dataset.k] }); go('results'); },
+  shopPillar(el) { const key = el.dataset.k; resetFilters(); S.pillar = key; S.pillarSubcategory = el.dataset.sub || ''; save(); go('results'); },
+  shopOffroad() { resetFilters(); S.pillar = 'offroad'; save(); go('results'); },
+  shopDiesel() { resetFilters(); S.pillar = 'diesel'; save(); go('results'); },
   toggleFilters() { ui.filtersOpen = !ui.filtersOpen; rerender(); },
   clearFilters() { const fo = S.f.fitOnly; resetFilters({ fitOnly: fo }); save(); rerender(); },
   unchip(el) { const k = el.dataset.key; if (Array.isArray(S.f[k])) S.f[k] = S.f[k].filter(x => x !== el.dataset.v); else S.f[k] = k === 'price' ? '' : false; save(); rerender(); },
