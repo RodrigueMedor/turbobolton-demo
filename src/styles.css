@@ -769,10 +769,27 @@ p { margin: 0; }
 .fitment-fields .vsel-grid { grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 8px; }
 .fitment-fields .field label { color: #daddE3; font-size: 10px; margin-bottom: 3px; }
 .fitment-fields .stepn { display: none; }
-.fitment-fields .select { min-height: 38px; height: 38px; color: #20242B; background-color: #fff; }
+.fitment-fields .select {
+  min-height: 44px;
+  height: 44px;
+  padding: 7px 38px 7px 12px;
+  color: #20242B;
+  background-color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 1;
+  -webkit-text-fill-color: #20242B;
+}
+.fitment-fields .select:disabled {
+  color: #5E6470;
+  background-color: #E8E9EC;
+  opacity: 1;
+  -webkit-text-fill-color: #5E6470;
+}
 .fitment-fields .select option { color: #20242B; background: #fff; }
 .fitment-fields .vs-btns { margin: 0; }
-.fitment-fields .vs-btns .btn { min-height: 38px; height: 38px; padding-inline: 13px; white-space: nowrap; }
+.fitment-fields .vs-btns .btn { min-height: 44px; height: 44px; padding-inline: 13px; white-space: nowrap; }
 .fitment-fields .vs-btns .btn:not(.btn-primary), .fitment-fields .vsel-foot { display: none; }
 
 .launch-split { background: #2A2D34; padding: 24px 0 42px; }
