@@ -5,6 +5,7 @@
    ========================================================== */
 import { PRODUCTS, SHIP_METHODS, VEHICLES, ADMIN_ORDERS } from '../data';
 import { fmtDate, fmtTime, vname } from '../lib/util';
+import { filterByPillar } from './catalog';
 
 /* ---------- Catalog ---------- */
 export const allProducts = S => PRODUCTS.concat(S.added || []);
@@ -56,7 +57,7 @@ export function etaRange(method, from = new Date()) {
 export const PRICE_BANDS = [['0-100', 'Under $100', 0, 100], ['100-500', '$100 – $500', 100, 500], ['500-1500', '$500 – $1,500', 500, 1500], ['1500-', '$1,500 and up', 1500, 1e9]];
 export const SORTS = [['recommended', 'Recommended'], ['price-asc', 'Price: Low to High'], ['price-desc', 'Price: High to Low'], ['best', 'Best Selling'], ['new', 'Newest']];
 export function queryList(S) {
-  let list = shopProducts(S);
+  let list = filterByPillar(shopProducts(S), S.pillar);
   if (S.q) {
     const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
     list = list.filter(p => { const hay = `${p.name} ${p.brand} ${p.cat} ${p.type} ${p.sku} ${fitText(p)}`.toLowerCase(); return words.every(w => hay.includes(w.replace(/s$/, ''))); });

@@ -6,7 +6,7 @@ import { useStore } from '../store/StoreContext';
 import { useActions } from '../store/actions';
 import { HOME_TABS, homeTabList, shopProducts } from '../store/selectors';
 import { Carousel, Go, SecTitle } from '../components/common';
-import { YmmBox } from '../components/VehicleSelector';
+import { LAUNCH_PILLARS, pillarTitle } from '../store/catalog';
 
 export default function Home() {
   const { S, ui } = useStore();
@@ -31,7 +31,19 @@ export default function Home() {
         <span className="lux-credit">Photo: Sunder Muthukumaran / Unsplash</span>
       </section>
 
-      <section className="ymm-wrap"><div className="wrap"><div className="ymm" id="selector"><YmmBox k="home" /></div></div></section>
+      <section className="launch-split"><div className="wrap launch-grid">
+        {['offroad', 'diesel'].map(key => {
+          const p = LAUNCH_PILLARS[key];
+          return (
+            <article key={key} className={`launch-card launch-${key}`}>
+              <span className="launch-kicker">Launch collection</span>
+              <h2>{pillarTitle(p)}</h2>
+              <p>{p.blurb}</p>
+              <button type="button" className="btn btn-primary btn-lg" onClick={() => A.shopPillar(key)}>{p.cta} <Icon n="chevR" /></button>
+            </article>
+          );
+        })}
+      </div></section>
 
       <section className="band"><div className="wrap">
         <SecTitle t="Our Products" sub={S.vehicle ? `Showing fitment for your ${vname(S.vehicle)}` : 'Select your vehicle to see what fits'} />

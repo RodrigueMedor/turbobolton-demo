@@ -11,7 +11,7 @@ import { defaults, useStore } from './StoreContext';
 const FILTERS0 = () => ({ cats: [], brands: [], types: [], price: '', inStock: false, fitOnly: true, rating: 0, sale: false });
 
 /* Mutators that run inside an immer draft */
-function resetFiltersIn(s, extra = {}) { s.f = { ...FILTERS0(), ...extra }; s.q = ''; s.sort = 'recommended'; }
+function resetFiltersIn(s, extra = {}) { s.f = { ...FILTERS0(), ...extra }; s.q = ''; s.pillar = ''; s.pillarSubcategory = ''; s.sort = 'recommended'; }
 function addToCartIn(s, id, qty = 1) {
   const l = s.cart.find(x => x.id === id);
   if (l) l.qty += qty; else s.cart.push({ id, qty });
@@ -126,7 +126,7 @@ export function useActions() {
     ymmEdit(k) { setUi(u => { u.ymmEdit[k] = true; u.vs[k] = { ...S.vehicle, year: String(S.vehicle.year) }; }); },
     heroVehicle() {
       if (S.vehicle) { A.openVehicle(); return; }
-      const box = document.getElementById('selector'), sel = document.getElementById('vs-home-year');
+      const box = document.querySelector('.fitment-subheader'), sel = document.getElementById('vs-global-year');
       if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.classList.remove('pulse'); void box.offsetWidth; box.classList.add('pulse'); }
       if (sel) setTimeout(() => sel.focus({ preventScroll: true }), 350);
     },
@@ -137,6 +137,9 @@ export function useActions() {
     shopNew() { update(s => { resetFiltersIn(s); s.sort = 'new'; }); setUi(u => { u.filtersOpen = false; }); go('results'); },
     shopCat(k) { resetFilters({ cats: [k] }); go('results'); },
     shopBrand(k) { resetFilters({ brands: [k] }); go('results'); },
+    shopPillar(key, sub = '') { update(s => { resetFiltersIn(s); s.pillar = key; s.pillarSubcategory = sub; }); setUi(u => { u.filtersOpen = false; }); go('results'); },
+    shopOffroad() { A.shopPillar('offroad'); },
+    shopDiesel() { A.shopPillar('diesel'); },
     toggleFilters() { setUi(u => { u.filtersOpen = !u.filtersOpen; }); },
     clearFilters() { const fo = S.f.fitOnly; resetFilters({ fitOnly: fo }); },
     unchip(key, v) { update(s => { if (Array.isArray(s.f[key])) s.f[key] = s.f[key].filter(x => x !== v); else s.f[key] = key === 'price' ? '' : false; }); },

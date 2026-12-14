@@ -2,13 +2,15 @@
    Storefront layout: promo strip → dark header → nav band with
    mega menus → vehicle bar → page → footer → chat button
    ========================================================== */
-import { useState } from 'react';
-import { BRANDS, CATEGORIES } from '../data';
+import { useEffect, useState } from 'react';
+import { BRANDS } from '../data';
 import { Icon } from '../lib/icons';
-import { cx, money, sameV, vname } from '../lib/util';
+import { cx, money, vname } from '../lib/util';
 import { useStore } from '../store/StoreContext';
 import { useActions } from '../store/actions';
 import { cartCount, totals } from '../store/selectors';
+import { pillarCfg, pillarTitle } from '../store/catalog';
+import { VselBlock } from './VehicleSelector';
 import { Drawer, Go, GoAct, Logo, LogoStatic, SearchForm, Soon } from './common';
 
 export const SUBCATS = {
@@ -23,19 +25,6 @@ export const SUBCATS = {
   Performance: ['Intercoolers', 'Turbo Upgrades', 'Charge Pipes'],
 };
 
-function MegaCats() {
-  const A = useActions();
-  return (
-    <div className="mega" role="menu"><div className="wrap mega-grid">
-      {CATEGORIES.map(c => (
-        <div key={c.id}>
-          <button type="button" className="mega-h" onClick={() => A.shopCat(c.id)}><Icon n={c.icon} />{c.id}</button>
-          <ul>{SUBCATS[c.id].map(s => <li key={s}><button type="button" onClick={() => A.shopCat(c.id)}>{s}</button></li>)}</ul>
-        </div>
-      ))}
-    </div></div>
-  );
-}
 function MegaBrands() {
   const A = useActions();
   return (
@@ -43,6 +32,42 @@ function MegaBrands() {
       <div className="mega-brands">{BRANDS.map(b => <button type="button" key={b} className="brandtile sm" onClick={() => A.shopBrand(b)}>{b}</button>)}</div>
       <div className="mega-foot"><Go to="brands" className="btn-link">View all brands <Icon n="arrowR" /></Go></div>
     </div></div>
+  );
+}
+function MegaPillar({ k }) {
+  const A = useActions();
+  const cfg = pillarCfg(k), title = pillarTitle(cfg);
+  return (
+    <div className="mega pillar-mega" role="menu"><div className="wrap">
+      <div className="pillar-mega-head">
+        <div><span className="eyebrow">Shop {title}</span><h2>{title}</h2></div>
+        <button type="button" className="btn btn-primary" onClick={() => A.shopPillar(k)}>Shop all {title}</button>
+      </div>
+      <div className="pillar-mega-grid">
+        {Object.entries(cfg.groups).map(([group, items]) => (
+          <div key={group}>
+            <button type="button" className="mega-h" onClick={() => A.shopPillar(k, group)}>{group}</button>
+            <ul>{items.map(item => <li key={item}><button type="button" onClick={() => A.shopPillar(k, item)}>{item}</button></li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <div className="pillar-brands"><b>Featured Brands</b><div>{cfg.brands.map(b => <button type="button" key={b} onClick={() => A.shopBrand(b)}>{b}</button>)}</div></div>
+    </div></div>
+  );
+}
+
+/* Sticky Year / Make / Model / Engine bar under the header on every storefront page */
+function FitmentSubheader() {
+  const { S, ui, setUi } = useStore();
+  const v = S.vehicle;
+  useEffect(() => {
+    if (v && !ui.vs.global) setUi(u => { u.vs.global = { ...v, year: String(v.year) }; });
+  }, [v, ui.vs.global, setUi]);
+  return (
+    <section className="fitment-subheader" aria-label="Vehicle fitment"><div className="wrap">
+      <div className="fitment-label"><Icon n="car" /><span><b>Shop parts that fit</b><small>Year / Make / Model / Engine</small></span></div>
+      <div className="fitment-fields"><VselBlock k="global" cta="Find My Parts" /></div>
+    </div></section>
   );
 }
 
@@ -65,6 +90,7 @@ function Footer() {
             <div className="social"><span>Facebook</span><span>Instagram</span><span>YouTube</span></div>
           </div>
           <Col h="Shop" items={[['All parts', 'act:shopAll'], ['Brands', 'brands'], ['Deals', 'deals'], ['New products', 'act:shopNew'], ['My Garage', 'account-garage']]} />
+          <Col h="Shop by Category" items={[['4x4 Off-Road', 'act:shopOffroad'], ['Diesel Performance', 'act:shopDiesel'], ['Lift Kits', 'act:shopOffroad'], ['Bumpers', 'act:shopOffroad'], ['Tuners', 'act:shopDiesel'], ['Exhausts', 'act:shopDiesel']]} />
           <Col h="Support" items={[['Contact us', 'support'], ['Track an order', 'track'], ['Shipping policy', 'support'], ['Returns & refunds', 'support'], ['Fitment guarantee', 'support']]} />
           <Col h="Account" items={[['Sign in', 'signin'], ['Orders', 'account-orders'], ['Wishlist', 'account-wishlist'], ['Settings', 'account-settings']]} />
           <Col h="Company" items={[['About TurboBolton', 'support'], ['Terms & conditions', 'support'], ['Privacy policy', 'support'], ['Sitemap', 'brief']]} />
@@ -82,7 +108,6 @@ export default function StoreShell({ children }) {
   const { S, route } = useStore();
   const A = useActions();
   const n = cartCount(S), t = totals(S), v = S.vehicle;
-  const saved = v && S.garage.some(g => sameV(g, v));
   return (
     <>
       <div className="promo"><div className="wrap"><span><Icon n="bolt" /><b>Fall Boost Event:</b> use code <b className="mono">TURBO10</b> for 10% off · Free shipping over $149</span></div></div>
@@ -99,21 +124,18 @@ export default function StoreShell({ children }) {
             <Go to="cart" className="hact" aria-label={`Cart, ${n} items`}><Icon n="cart" />{n ? <span className="cnt">{n}</span> : null}<span className="t"><small>Cart</small><b className="num">{money(t.sub)}</b></span></Go>
           </div>
         </div></div>
-        <nav className="hnav" aria-label="Main"><div className="wrap hnav-in">
-          <button type="button" onClick={A.shopAll}>Shop</button>
-          <div className="hn-dd"><button type="button" onClick={A.shopAll} aria-haspopup="true">Categories <Icon n="chevD" /></button><MegaCats /></div>
-          <div className="hn-dd"><Go to="brands" aria-haspopup="true">Brands <Icon n="chevD" /></Go><MegaBrands /></div>
+        <nav className="hnav" aria-label="Main catalog"><div className="wrap hnav-in">
+          <div className="hn-dd"><button type="button" onClick={() => A.shopPillar('offroad')} aria-haspopup="true">4x4 Off-Road <Icon n="chevD" /></button><MegaPillar k="offroad" /></div>
+          <div className="hn-dd"><button type="button" onClick={() => A.shopPillar('diesel')} aria-haspopup="true">Diesel <Icon n="chevD" /></button><MegaPillar k="diesel" /></div>
+          <div className="hn-dd"><Go to="brands" aria-haspopup="true">Shop by Brand <Icon n="chevD" /></Go><MegaBrands /></div>
+          <div className="hn-dd"><button type="button" onClick={() => A.shopPillar('wheels')} aria-haspopup="true">Wheels &amp; Tires <Icon n="chevD" /></button><MegaPillar k="wheels" /></div>
+          <div className="hn-dd"><button type="button" onClick={() => A.shopPillar('recovery')} aria-haspopup="true">Recovery &amp; Lighting <Icon n="chevD" /></button><MegaPillar k="recovery" /></div>
           <Go to="deals">Deals</Go>
           <button type="button" onClick={A.shopNew}>New Products</button>
           <Go to="support">Support</Go>
         </div></nav>
       </header>
-      {v && route !== 'results' && route !== 'home' ? (
-        <div className="vbar"><div className="wrap">
-          <span className="vb-car"><Icon n="check" />Your vehicle: {vname(v)}</span><span className="vb-eng">{v.engine}</span>
-          <span className="vb-acts"><button type="button" className="btn-link" onClick={A.openVehicle}>Change vehicle</button>{saved ? null : <button type="button" className="btn-link" onClick={A.saveGarage}>Save to My Garage</button>}</span>
-        </div></div>
-      ) : null}
+      <FitmentSubheader />
       <main>{children}</main>
       <Footer />
       <button type="button" className={cx('chat-fab', route.startsWith('p-') && 'on-pdp')} onClick={A.chat} aria-label="Chat with a parts specialist"><Icon n="chat" /><span>Chat with us</span></button>
@@ -131,9 +153,13 @@ export function MenuDrawer() {
         <button type="button" className="btn btn-block" onClick={A.openVehicle} style={{ justifyContent: 'flex-start' }}><Icon n="car" />{S.vehicle ? vname(S.vehicle) : 'Select Vehicle'}</button>
         <div className="acct-nav" style={{ padding: '8px 0' }}>
           <button type="button" onClick={A.shopAll}>Shop all parts</button>
-          {CATEGORIES.map(c => <button type="button" key={c.id} onClick={() => A.shopCat(c.id)}><Icon n={c.icon} />{c.id}</button>)}
+          <button type="button" onClick={() => A.shopPillar('offroad')}><Icon n="car" />4x4 Off-Road</button>
+          <button type="button" onClick={() => A.shopPillar('diesel')}><Icon n="bolt" />Diesel</button>
+          <Go to="brands"><Icon n="tag" />Shop by Brand</Go>
+          <button type="button" onClick={() => A.shopPillar('wheels')}><Icon n="wheel" />Wheels &amp; Tires</button>
+          <button type="button" onClick={() => A.shopPillar('recovery')}><Icon n="shield" />Recovery &amp; Lighting</button>
           <hr />
-          <Go to="brands"><Icon n="tag" />Brands</Go><Go to="deals"><Icon n="dollar" />Deals</Go><button type="button" onClick={A.shopNew}><Icon n="bolt" />New Products</button><Go to="support"><Icon n="headset" />Support</Go>
+          <Go to="deals"><Icon n="dollar" />Deals</Go><button type="button" onClick={A.shopNew}><Icon n="bolt" />New Products</button><Go to="support"><Icon n="headset" />Support</Go>
           <hr />
           <Go to={S.signedIn ? 'account' : 'signin'}><Icon n="user" />{S.signedIn ? 'Account' : 'Sign in'}</Go><Go to="account-garage"><Icon n="car" />My Garage</Go><Go to="account-orders"><Icon n="box" />Orders</Go><Go to="account-wishlist"><Icon n="heart" />Wishlist</Go><Go to="track"><Icon n="truck" />Track order</Go>
         </div>

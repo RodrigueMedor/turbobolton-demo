@@ -14,7 +14,7 @@ export function defaults() {
     vehicle: null,
     garage: [{ id: 'g-supra', year: 2020, make: 'Toyota', model: 'GR Supra', engine: '3.0L B58 Turbo I6 (382 hp)' }],
     cart: [], saved: [], wishlist: ['eventuri-intake', 'hre-ff04'], recent: ['kw-v3', 'akrapovic-slipon', 'michelin-ps4s'],
-    coupon: null, q: '', sort: 'recommended',
+    coupon: null, q: '', pillar: '', pillarSubcategory: '', sort: 'recommended',
     f: { cats: [], brands: [], types: [], price: '', inStock: false, fitOnly: true, rating: 0, sale: false },
     co: { step: 1, ...CUSTOMER, ship: 'standard', cardName: 'Daniel Okafor', cardNum: '4242 4242 4242 4242', exp: '12 / 28', cvc: '123', billSame: true, updates: true },
     order: null, seq: 100482, edits: {}, added: [],

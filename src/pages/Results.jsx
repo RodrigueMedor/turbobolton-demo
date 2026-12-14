@@ -5,7 +5,7 @@ import { useStore } from '../store/StoreContext';
 import { useActions } from '../store/actions';
 import { PRICE_BANDS, SORTS, applyFilters, fitOf, queryList, sorted } from '../store/selectors';
 import { Crumbs, ProductCard, Stars } from '../components/common';
-import { YmmBox } from '../components/VehicleSelector';
+import { pillarCfg, pillarTitle } from '../store/catalog';
 
 export default function Results() {
   const { S, ui } = useStore();
@@ -28,7 +28,8 @@ export default function Results() {
     </div>
   );
   const types = [...new Set(base.map(p => p.type))].sort();
-  const title = S.q ? `Results for “${S.q}”` : f.cats.length === 1 ? f.cats[0] : f.sale ? 'Deals' : f.brands.length === 1 ? f.brands[0] : S.sort === 'new' ? 'New Products' : 'All Parts';
+  const activePillar = pillarCfg(S.pillar);
+  const title = S.q ? `Results for “${S.q}”` : activePillar ? `${pillarTitle(activePillar)}${S.pillarSubcategory ? ` · ${S.pillarSubcategory}` : ''}` : f.cats.length === 1 ? f.cats[0] : f.sale ? 'Deals' : f.brands.length === 1 ? f.brands[0] : S.sort === 'new' ? 'New Products' : 'All Parts';
   const chips = [
     ...[...f.cats.map(c => ['cats', c]), ...f.brands.map(c => ['brands', c]), ...f.types.map(c => ['types', c])].map(([k, val]) => ({ key: `${k}-${val}`, label: val, k, val, aria: `Remove ${val}` })),
     ...(f.price ? [{ key: 'price', label: PRICE_BANDS.find(b => b[0] === f.price)[1], k: 'price', aria: 'Remove price filter' }] : []),
@@ -39,7 +40,6 @@ export default function Results() {
 
   return (
     <>
-      <section className="ymm-band"><div className="wrap"><div className="ymm ymm-bar"><YmmBox k="bar" /></div></div></section>
       <div className="wrap">
         <div className="list-head"><Crumbs items={[['Home', 'home'], ['Shop', ''], [S.q ? 'Search' : title, '']]} /><h1>{title}</h1>{v ? <p className="muted">Compatible parts for your {vname(v)} · {v.engine}</p> : null}</div>
         <div className="res">
