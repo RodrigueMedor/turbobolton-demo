@@ -15,6 +15,39 @@ const SUBCATS = {
   Performance: ['Intercoolers', 'Turbo Upgrades', 'Charge Pipes'],
 };
 const HOME_TABS = ['Featured', 'Performance Parts', 'New Products', 'Deals'];
+
+/* Launch catalog taxonomy. `slot` keeps the global navigation/data model ready
+   for ATV / UTV without changing the surrounding layout in phase 2. */
+const LAUNCH_PILLARS = {
+  offroad: {
+    label: '4x4 Off-Road', cta: 'Shop 4x4 Parts', slot: 1,
+    routeTags: ['4x4-off-road', 'suspension', 'lift-kits', 'bumpers', 'winches', 'recovery', 'lighting', 'armor', 'drivetrain'],
+    groups: {
+      'Suspension & Lifts': ['Complete Lift Kits (2\" – 6\"+)', 'Leveling Kits', 'Shocks & Coilovers', 'Control Arms & Track Bars', 'Steering Stabilizers & Drag Links', 'Leaf Springs & Coil Springs'],
+      'Armor & Protection': ['Front Winch Bumpers', 'Rear Bumpers', 'Rock Sliders & Nerf Bars', 'Skid Plates & Belly Pans', 'Differential Covers', 'Fender Flares & Wheel Well Liners'],
+      'Drivetrain & Axles': ['Ring & Pinion Gears', 'Air / Electric / Mechanical Lockers', 'Chromoly Axles & U-Joints', 'Driveshafts & Slip Yoke Eliminators', 'Transfer Case Upgrades'],
+      'Overland & Exterior': ['Roof Racks & Bed Racks', 'Tonneau Covers & Bed Storage', 'Snorkels & Air Compressors', 'Grilles & Hoods'],
+    },
+    brands: ['Fabtech', 'Rough Country', 'BDS Suspension', 'FOX Racing Shox', 'Bilstein', 'TeraFlex', 'Fab Fours', 'Addictive Desert Designs (ADD)', 'DV8 Offroad', 'ARB 4x4 Accessories', 'Rugged Ridge', 'AMP Research', 'TrailFX', 'Revolution Gear & Axle', 'Yukon Gear & Axle'],
+  },
+  diesel: {
+    label: 'Diesel', menuLabel: 'Diesel Performance', cta: 'Shop Diesel Parts', slot: 2,
+    routeTags: ['diesel-performance', 'cummins', 'powerstroke', 'duramax', 'ecodiesel'],
+    groups: {
+      'Tuners & Electronics': ['Handheld Tuners & Programmers', 'Digital Monitors & Gauges', 'Throttle Sensitivity Boosters'],
+      'Air & Exhaust': ['Cold Air Intakes', 'DPF-Back & Turbo-Back Exhaust Systems', 'Exhaust Manifolds & Up-Pipes', 'Intercoolers & Boost Tubes'],
+      'Fuel & Turbo Systems': ['Lift Pumps & Air/Fuel Separators', 'Performance Fuel Injectors & CP3/CP4 Upgrades', 'Turbochargers & Rebuild Kits'],
+      'Engine & Transmission': ['EGR Coolers & Upgrade Kits', 'Deep Transmission Pans & Coolers', 'Heavy-Duty Torque Converters', 'Head Studs & Valve Train'],
+      'Towing & Hauling': ['Air Helper Springs & Onboard Air', 'Gooseneck & 5th Wheel Hitches', 'Heavy-Duty Ball Mounts & Sway Control'],
+    },
+    brands: ['Banks Power', 'ATS Diesel Performance', 'BD Diesel Performance', 'aFe POWER', 'S&B Filters', 'MBRP Exhaust', 'Bully Dog', 'Edge Products', 'FASS Fuel Systems', 'AirDog', 'Mishimoto', 'AutoMeter', 'B&W Trailer Hitches'],
+  },
+  atv_utv: { label: 'ATV / UTV', slot: 3, enabled: false, groups: {}, brands: [], routeTags: [] },
+};
+const SUPPORT_MENUS = {
+  wheels: { label: 'Wheels & Tires', groups: { Categories: ['Off-Road & Beadlock Wheels', 'Mud-Terrain (M/T) Tires', 'All-Terrain (A/T) & Hybrid Tires', 'Wheel Spacers & Adapters', 'Lug Nuts / Center Caps / TPMS Sensors', 'Heavy-Duty Tire Carriers'] }, brands: ['Fuel Off-Road', 'Method Race Wheels', 'Black Rhino Wheels', 'KMC Wheels', 'GRID Off-Road', '4Play Wheels', 'Mickey Thompson', 'Nitto Tire', 'Toyo Tires', 'BFGoodrich'] },
+  recovery: { label: 'Recovery & Lighting', groups: { 'Recovery Gear': ['Electric & Hydraulic Winches', 'Winch Mounts & Fairleads', 'Synthetic Winch Lines & Steel Cables', 'Kinetic Ropes / Tow Straps / Shackles', 'Traction Boards & Off-Road Jacks'], 'Off-Road Lighting': ['LED Light Bars', 'LED Pod & Ditch Lights', 'Rock Lights & Chase Lights', 'Projector Headlights & LED Taillights', 'Switch Panels & Wiring Harnesses'] }, brands: ['WARN', 'Factor 55', 'Smittybilt', 'Superwinch', 'Overland Vehicle Systems (OVS)', 'Baja Designs', 'Rigid Industries', 'KC HiLiTES', 'Cali Raised LED', 'sPOD', 'ANZO USA'] },
+};
 function homeTabList(t) {
   const all = shopProducts();
   if (t === 'Performance Parts') return ['wagner-ic', 'bm3-stage1', 'eventuri-intake', 'akrapovic-slipon', 'kw-v3', 'ngk-plugs'].map(P);
@@ -29,6 +62,14 @@ function megaCats() {
 }
 function megaBrands() {
   return `<div class="mega" role="menu"><div class="wrap"><div class="mega-brands">${BRANDS.map(b => `<button class="brandtile sm" data-act="shopBrand" data-k="${esc(b)}">${esc(b)}</button>`).join('')}</div><div class="mega-foot"><button class="btn-link" data-go="brands">View all brands ${ic('arrowR')}</button></div></div></div>`;
+}
+function megaPillar(key, cfg = LAUNCH_PILLARS[key] || SUPPORT_MENUS[key]) {
+  const title = cfg.menuLabel || cfg.label;
+  return `<div class="mega pillar-mega" role="menu"><div class="wrap"><div class="pillar-mega-head"><div><span class="eyebrow">Shop ${esc(title)}</span><h2>${esc(title)}</h2></div><button class="btn btn-primary" data-act="shopPillar" data-k="${key}">Shop all ${esc(title)}</button></div><div class="pillar-mega-grid">${Object.entries(cfg.groups).map(([group, items]) => `<div><button class="mega-h" data-act="shopPillar" data-k="${key}" data-sub="${esc(group)}">${esc(group)}</button><ul>${items.map(item => `<li><button data-act="shopPillar" data-k="${key}" data-sub="${esc(item)}">${esc(item)}</button></li>`).join('')}</ul></div>`).join('')}</div><div class="pillar-brands"><b>Featured Brands</b><div>${cfg.brands.map(brand => `<button data-act="shopBrand" data-k="${esc(brand)}">${esc(brand)}</button>`).join('')}</div></div></div></div>`;
+}
+function fitmentSubheader() {
+  if (S.vehicle && !ui.vs.global) ui.vs.global = { ...S.vehicle, year: String(S.vehicle.year) };
+  return `<section class="fitment-subheader" aria-label="Vehicle fitment"><div class="wrap"><div class="fitment-label">${ic('car')}<span><b>Shop parts that fit</b><small>Year / Make / Model / Engine</small></span></div><div class="fitment-fields">${vselBlock('global', 'Find My Parts')}</div></div></section>`;
 }
 function storeShell(main) {
   const n = cartCount(), t = totals(), v = S.vehicle;
@@ -48,16 +89,18 @@ function storeShell(main) {
         <button class="hact" data-go="cart" aria-label="Cart, ${n} items">${ic('cart')}${n ? `<span class="cnt">${n}</span>` : ''}<span class="t"><small>Cart</small><b class="num">${money(t.sub)}</b></span></button>
       </div>
     </div></div>
-    <nav class="hnav" aria-label="Main"><div class="wrap hnav-in">
-      <button data-act="shopAll">Shop</button>
-      <div class="hn-dd"><button data-act="shopAll" aria-haspopup="true">Categories ${ic('chevD')}</button>${megaCats()}</div>
-      <div class="hn-dd"><button data-go="brands" aria-haspopup="true">Brands ${ic('chevD')}</button>${megaBrands()}</div>
+    <nav class="hnav" aria-label="Main catalog"><div class="wrap hnav-in">
+      <div class="hn-dd"><button data-act="shopPillar" data-k="offroad" aria-haspopup="true">4x4 Off-Road ${ic('chevD')}</button>${megaPillar('offroad')}</div>
+      <div class="hn-dd"><button data-act="shopPillar" data-k="diesel" aria-haspopup="true">Diesel ${ic('chevD')}</button>${megaPillar('diesel')}</div>
+      <div class="hn-dd"><button data-go="brands" aria-haspopup="true">Shop by Brand ${ic('chevD')}</button>${megaBrands()}</div>
+      <div class="hn-dd"><button data-act="shopPillar" data-k="wheels" aria-haspopup="true">Wheels & Tires ${ic('chevD')}</button>${megaPillar('wheels')}</div>
+      <div class="hn-dd"><button data-act="shopPillar" data-k="recovery" aria-haspopup="true">Recovery & Lighting ${ic('chevD')}</button>${megaPillar('recovery')}</div>
       <button data-go="deals">Deals</button>
       <button data-act="shopNew">New Products</button>
       <button data-go="support">Support</button>
     </div></nav>
   </header>
-  ${v && curRoute !== 'results' && curRoute !== 'home' ? `<div class="vbar"><div class="wrap"><span class="vb-car">${ic('check')}Your vehicle: ${esc(vname(v))}</span><span class="vb-eng">${esc(v.engine)}</span><span class="vb-acts"><button class="btn-link" data-act="openVehicle">Change vehicle</button>${saved ? '' : `<button class="btn-link" data-act="saveGarage">Save to My Garage</button>`}</span></div></div>` : ''}
+  ${fitmentSubheader()}
   <main>${main}</main>
   ${footer()}
   <button class="chat-fab ${curRoute.startsWith('p-') ? 'on-pdp' : ''}" data-act="chat" aria-label="Chat with a parts specialist">${ic('chat')}<span>Chat with us</span></button>`;
@@ -73,6 +116,7 @@ function footer() {
         <p style="margin-top:12px;color:#fff"><b>(800) 555-0142</b><br><span class="small">support@turbobolton.example · Mon–Sat 8–6 CT</span></p>
         <div class="social"><span>Facebook</span><span>Instagram</span><span>YouTube</span></div></div>
       ${col('Shop', [['All parts', 'act:shopAll'], ['Brands', 'brands'], ['Deals', 'deals'], ['New products', 'act:shopNew'], ['My Garage', 'account-garage']])}
+      ${col('Shop by Category', [['4x4 Off-Road', 'act:shopOffroad'], ['Diesel Performance', 'act:shopDiesel'], ['Lift Kits', 'act:shopOffroad'], ['Bumpers', 'act:shopOffroad'], ['Tuners', 'act:shopDiesel'], ['Exhausts', 'act:shopDiesel']])}
       ${col('Support', [['Contact us', 'support'], ['Track an order', 'track'], ['Shipping policy', 'support'], ['Returns & refunds', 'support'], ['Fitment guarantee', 'support']])}
       ${col('Account', [['Sign in', 'signin'], ['Orders', 'account-orders'], ['Wishlist', 'account-wishlist'], ['Settings', 'account-settings']])}
       ${col('Company', [['About TurboBolton', 'support'], ['Terms & conditions', 'support'], ['Privacy policy', 'support'], ['Sitemap', 'brief']])}
@@ -134,7 +178,9 @@ function vHome() {
     <span class="lux-credit">Photo: Sunder Muthukumaran / Unsplash</span>
   </section>
 
-  <section class="ymm-wrap"><div class="wrap"><div class="ymm" id="selector">${ymmBox('home')}</div></div></section>
+  <section class="launch-split"><div class="wrap launch-grid">
+    ${['offroad', 'diesel'].map(key => { const p = LAUNCH_PILLARS[key]; return `<article class="launch-card launch-${key}"><span class="launch-kicker">Launch collection</span><h2>${esc(p.menuLabel || p.label)}</h2><p>${key === 'offroad' ? 'Suspension, armor, drivetrain, overland, wheels and recovery gear built for the trail.' : 'Tuners, air, exhaust, fuel, turbo, transmission and towing upgrades for diesel trucks.'}</p><button class="btn btn-primary btn-lg" data-act="shopPillar" data-k="${key}">${esc(p.cta)} ${ic('chevR')}</button></article>`; }).join('')}
+  </div></section>
 
   <section class="band"><div class="wrap">
     ${secTitle('Our Products', S.vehicle ? `Showing fitment for your ${esc(vname(S.vehicle))}` : 'Select your vehicle to see what fits')}
@@ -189,14 +235,14 @@ function vResults() {
   };
   const group = (k, title, body) => `<div class="fgroup"><button class="fgroup-h" data-act="fold" data-k="${k}" aria-expanded="${!ui.fold[k]}">${title}${ic(ui.fold[k] ? 'plus' : 'minus')}</button>${ui.fold[k] ? '' : `<div class="fgroup-b">${body}</div>`}</div>`;
   const types = [...new Set(base.map(p => p.type))].sort();
-  const title = S.q ? `Results for “${esc(S.q)}”` : f.cats.length === 1 ? esc(f.cats[0]) : f.sale ? 'Deals' : f.brands.length === 1 ? esc(f.brands[0]) : S.sort === 'new' ? 'New Products' : 'All Parts';
+  const activePillar = LAUNCH_PILLARS[S.pillar] || SUPPORT_MENUS[S.pillar];
+  const title = S.q ? `Results for “${esc(S.q)}”` : activePillar ? `${esc(activePillar.menuLabel || activePillar.label)}${S.pillarSubcategory ? ` · ${esc(S.pillarSubcategory)}` : ''}` : f.cats.length === 1 ? esc(f.cats[0]) : f.sale ? 'Deals' : f.brands.length === 1 ? esc(f.brands[0]) : S.sort === 'new' ? 'New Products' : 'All Parts';
   const chips = [...f.cats.map(c => ['cats', c]), ...f.brands.map(c => ['brands', c]), ...f.types.map(c => ['types', c])].map(([k, val]) => `<span class="chip">${esc(val)}<button class="btn-link" data-act="unchip" data-key="${k}" data-v="${esc(val)}" aria-label="Remove ${esc(val)}">${ic('x')}</button></span>`)
     .concat(f.price ? [`<span class="chip">${PRICE_BANDS.find(b => b[0] === f.price)[1]}<button class="btn-link" data-act="unchip" data-key="price" aria-label="Remove price filter">${ic('x')}</button></span>`] : [])
     .concat(f.sale ? [`<span class="chip">On sale<button class="btn-link" data-act="unchip" data-key="sale" aria-label="Remove sale filter">${ic('x')}</button></span>`] : [])
     .concat(f.inStock ? [`<span class="chip">In stock<button class="btn-link" data-act="unchip" data-key="inStock" aria-label="Remove in-stock filter">${ic('x')}</button></span>`] : []);
   const hiddenNoFit = v && f.fitOnly ? base.filter(p => fitOf(p) === 'no').length : 0;
-  return `<section class="ymm-band"><div class="wrap"><div class="ymm ymm-bar">${ymmBox('bar')}</div></div></section>
-  <div class="wrap">
+  return `<div class="wrap">
     <div class="list-head">${crumbs([['Home', 'home'], ['Shop', ''], [S.q ? 'Search' : title.replace(/&[^;]+;/g, ''), '']])}<h1>${title}</h1>${v ? `<p class="muted">Compatible parts for your ${esc(vname(v))} · ${esc(v.engine)}</p>` : ''}</div>
     <div class="res">
       <aside class="filters ${ui.filtersOpen ? 'open' : ''}" aria-label="Filters">

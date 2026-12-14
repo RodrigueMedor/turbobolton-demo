@@ -1,7 +1,7 @@
 /* ==========================================================
    Interactions
    ========================================================== */
-function resetFilters(extra = {}) { S.f = { cats: [], brands: [], types: [], price: '', inStock: false, fitOnly: true, rating: 0, sale: false, ...extra }; S.q = ''; S.sort = 'recommended'; ui.filtersOpen = false; }
+function resetFilters(extra = {}) { S.f = { cats: [], brands: [], types: [], price: '', inStock: false, fitOnly: true, rating: 0, sale: false, ...extra }; S.q = ''; S.pillar = ''; S.pillarSubcategory = ''; S.sort = 'recommended'; ui.filtersOpen = false; }
 function addToCart(id, qty = 1) {
   const l = S.cart.find(x => x.id === id);
   if (l) l.qty += qty; else S.cart.push({ id, qty });
@@ -29,7 +29,7 @@ const ACT = {
   menu() {
     openModal(`<aside class="drawer"><div class="modal-h">${logo()}<button class="icon-btn" data-act="close" aria-label="Close">${ic('x')}</button></div><div class="modal-b" style="gap:4px">
       <button class="btn btn-block" data-act="openVehicle" style="justify-content:flex-start">${ic('car')}${S.vehicle ? esc(vname(S.vehicle)) : 'Select Vehicle'}</button>
-      <div class="acct-nav" style="padding:8px 0"><button data-act="shopAll">Shop all parts</button>${CATEGORIES.map(c => `<button data-act="shopCat" data-k="${esc(c.id)}">${ic(c.icon)}${esc(c.id)}</button>`).join('')}<hr><button data-go="brands">${ic('tag')}Brands</button><button data-go="deals">${ic('dollar')}Deals</button><button data-act="shopNew">${ic('bolt')}New Products</button><button data-go="support">${ic('headset')}Support</button><hr>
+      <div class="acct-nav" style="padding:8px 0"><button data-act="shopAll">Shop all parts</button><button data-act="shopPillar" data-k="offroad">${ic('car')}4x4 Off-Road</button><button data-act="shopPillar" data-k="diesel">${ic('bolt')}Diesel</button><button data-go="brands">${ic('tag')}Shop by Brand</button><button data-act="shopPillar" data-k="wheels">${ic('wheel')}Wheels &amp; Tires</button><button data-act="shopPillar" data-k="recovery">${ic('shield')}Recovery &amp; Lighting</button><hr><button data-go="deals">${ic('dollar')}Deals</button><button data-act="shopNew">${ic('bolt')}New Products</button><button data-go="support">${ic('headset')}Support</button><hr>
       <button data-go="${S.signedIn ? 'account' : 'signin'}">${ic('user')}${S.signedIn ? 'Account' : 'Sign in'}</button><button data-go="account-garage">${ic('car')}My Garage</button><button data-go="account-orders">${ic('box')}Orders</button><button data-go="account-wishlist">${ic('heart')}Wishlist</button><button data-go="track">${ic('truck')}Track order</button></div>
       <div class="small muted" style="margin-top:auto">Support (800) 555-0142</div></div></aside>`, 'side left');
   },
@@ -68,6 +68,9 @@ const ACT = {
   shopNew() { resetFilters(); S.sort = 'new'; go('results'); },
   shopCat(el) { resetFilters({ cats: [el.dataset.k] }); go('results'); },
   shopBrand(el) { resetFilters({ brands: [el.dataset.k] }); go('results'); },
+  shopPillar(el) { const key = el.dataset.k; resetFilters(); S.pillar = key; S.pillarSubcategory = el.dataset.sub || ''; save(); go('results'); },
+  shopOffroad() { resetFilters(); S.pillar = 'offroad'; save(); go('results'); },
+  shopDiesel() { resetFilters(); S.pillar = 'diesel'; save(); go('results'); },
   toggleFilters() { ui.filtersOpen = !ui.filtersOpen; rerender(); },
   clearFilters() { const fo = S.f.fitOnly; resetFilters({ fitOnly: fo }); save(); rerender(); },
   unchip(el) { const k = el.dataset.key; if (Array.isArray(S.f[k])) S.f[k] = S.f[k].filter(x => x !== el.dataset.v); else S.f[k] = k === 'price' ? '' : false; save(); rerender(); },

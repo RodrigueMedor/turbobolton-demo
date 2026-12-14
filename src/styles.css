@@ -744,6 +744,85 @@ p { margin: 0; }
 }
 
 /* ==========================================================
+   Launch pillars — 4x4 Off-Road + Diesel
+   ========================================================== */
+.hdr-top { position: relative; }
+.pillar-mega { padding-block: 22px; border-top-color: #FF5A00; }
+.pillar-mega-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.pillar-mega-head h2 { font-size: 30px; text-transform: uppercase; }
+.pillar-mega-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
+.pillar-mega-grid .mega-h { font-size: 15px; color: #2A2D34; }
+.pillar-brands { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: start; }
+.pillar-brands > b { font-family: var(--f-display); text-transform: uppercase; color: #2A2D34; }
+.pillar-brands > div { display: flex; gap: 7px 14px; flex-wrap: wrap; }
+.pillar-brands button { border: 0; background: none; color: var(--link); padding: 0; font-size: 13px; }
+.pillar-brands button:hover { text-decoration: underline; }
+
+.fitment-subheader { position: sticky; top: 0; z-index: 42; background: #2A2D34; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.fitment-subheader > .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; padding-block: 10px; }
+.fitment-label { display: flex; align-items: center; gap: 10px; min-width: 156px; }
+.fitment-label .ic { width: 25px; height: 25px; color: #FF5A00; }
+.fitment-label span { display: flex; flex-direction: column; line-height: 1.1; }
+.fitment-label b { text-transform: uppercase; font-family: var(--f-display); letter-spacing: .04em; }
+.fitment-label small { color: #b9bdc5; font-size: 11px; margin-top: 3px; }
+.fitment-fields #vsw-global { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.fitment-fields .vsel-grid { grid-template-columns: repeat(4, minmax(110px, 1fr)); gap: 8px; }
+.fitment-fields .field label { color: #daddE3; font-size: 10px; margin-bottom: 3px; }
+.fitment-fields .stepn { display: none; }
+.fitment-fields .select {
+  min-height: 44px;
+  height: 44px;
+  padding: 7px 38px 7px 12px;
+  color: #20242B;
+  background-color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  opacity: 1;
+  -webkit-text-fill-color: #20242B;
+}
+.fitment-fields .select:disabled {
+  color: #5E6470;
+  background-color: #E8E9EC;
+  opacity: 1;
+  -webkit-text-fill-color: #5E6470;
+}
+.fitment-fields .select option { color: #20242B; background: #fff; }
+.fitment-fields .vs-btns { margin: 0; }
+.fitment-fields .vs-btns .btn { min-height: 44px; height: 44px; padding-inline: 13px; white-space: nowrap; }
+.fitment-fields .vs-btns .btn:not(.btn-primary), .fitment-fields .vsel-foot { display: none; }
+
+.launch-split { background: #2A2D34; padding: 24px 0 42px; }
+.launch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.launch-card { min-height: 290px; color: #fff; border: 2px solid transparent; border-radius: 12px; padding: 34px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; overflow: hidden; position: relative; transition: border-color .18s, transform .18s; background: linear-gradient(120deg, rgba(10,17,25,.96), rgba(42,45,52,.78)); }
+.launch-card::before { content: ''; position: absolute; inset: 0; opacity: .28; background: repeating-linear-gradient(125deg, transparent 0 24px, rgba(255,90,0,.18) 25px 26px); pointer-events: none; }
+.launch-card > * { position: relative; z-index: 1; }
+.launch-card:hover { border-color: #FF5A00; transform: translateY(-2px); }
+.launch-kicker { color: #FF8A4B; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.launch-card h2 { font-size: 42px; text-transform: uppercase; margin-top: 5px; }
+.launch-card p { color: #d5d8de; max-width: 54ch; margin: 6px 0 20px; }
+.launch-card .btn-primary { background: #FF5A00; border-color: #FF5A00; }
+
+.ftr-cols { grid-template-columns: 1.35fr repeat(5, 1fr); }
+
+@container app (max-width: 1180px) {
+  .fitment-subheader > .wrap { grid-template-columns: 1fr; gap: 8px; }
+  .fitment-label small { display: none; }
+}
+@container app (max-width: 760px) {
+  .fitment-subheader { position: static; }
+  .fitment-subheader > .wrap { padding-block: 12px; }
+  .fitment-fields #vsw-global { grid-template-columns: 1fr; }
+  .fitment-fields .vsel-grid { grid-template-columns: repeat(2, 1fr); }
+  .fitment-fields .vs-btns .btn-primary { width: 100%; }
+  .launch-grid { grid-template-columns: 1fr; }
+  .launch-card { min-height: 245px; padding: 26px; }
+  .launch-card h2 { font-size: 34px; }
+  .pillar-mega-grid { grid-template-columns: 1fr 1fr; }
+  .ftr-cols { grid-template-columns: 1fr 1fr; }
+}
+
+/* ==========================================================
    v2 storefront — GoTurbo-style information architecture, TurboBolton identity
    ========================================================== */
 :root { --brand-l: #FF8B4D; }
